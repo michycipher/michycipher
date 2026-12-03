@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 * * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -22,11 +22,16 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Test profile statistics
         run: node --test tests/*.test.cjs
 
       - name: Generate contribution graph and yearly stats
+        id: summary
+        continue-on-error: true
+        timeout-minutes: 3
         uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
           GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN }}
@@ -44,6 +49,9 @@ jobs:
         run: mkdir -p profile
 
       - name: Generate GitHub rank card
+        id: rank
+        continue-on-error: true
+        timeout-minutes: 3
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
@@ -52,10 +60,11 @@ jobs:
           fail_on_error: true
           options: '{"username":"michycipher","show_icons":true,"include_all_commits":true,"count_private":true,"theme":"radical","hide_border":false,"rank_icon":"default","custom_title":"Michelle Utomi GitHub Stats"}'
 
-      - name: Generate GitHub activity health card
+      - name: Generate health, streak and yearly contribution totals
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          retries: 2
           script: |
             const login = "michycipher";
             const to = new Date();
@@ -68,7 +77,10 @@ jobs:
               "      totalCommitContributions",
               "      totalPullRequestContributions",
               "      totalIssueContributions",
-              "      contributionCalendar { totalContributions }",
+              "      contributionCalendar {",
+              "        totalContributions",
+              "        weeks { contributionDays { date contributionCount } }",
+              "      }",
               "    }",
               "  }",
               "}"
@@ -118,35 +130,30 @@ jobs:
               "<text x='24' y='244' fill='#94A3B8' font-family='Segoe UI, Ubuntu, sans-serif' font-size='10'>Updated " + esc(to.toISOString().slice(0, 16).replace("T", " ")) + " UTC</text>",
               "</svg>"
             ].join("");
+            const { audit } = require("./scripts/audit-contributions.cjs");
+            const result = await audit({
+              github, login, now: to, currentCalendar: contributions.contributionCalendar
+            });
             require("fs").writeFileSync("profile/health-grade.svg", svg);
-
-      - name: Generate GitHub streak card
-        uses: DenverCoder1/github-readme-streak-stats@main
-        with:
-          token: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
-          path: profile/streak.svg
-          options: user=michycipher&theme=dark&hide_border=true&background=0D1117&ring=8B5CF6&fire=EC4899&currStreakLabel=22D3EE&sideLabels=CBD5E1&dates=94A3B8&stroke=30363D&currStreakNum=FFFFFF&sideNums=FFFFFF
-
-      - name: Verify all-time contributions against every year
-        uses: actions/github-script@v7
-        with:
-          github-token: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
-          script: |
-            const { audit } = require('./scripts/audit-contributions.cjs');
-            const result = await audit({ github, login: 'michycipher' });
-            core.info(`Verified all-time contributions: ${result.total}`);
+            core.info(`All-time contributions: ${result.total}. Current streak: ${result.current.length} days (through ${result.current.end ?? "no active streak"}).`);
 
       - name: Commit generated stats
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -- profile profile-summary-card-output
+          git add -- profile/health-grade.svg profile/streak.svg profile/contributions.md
+          if [ "${{ steps.rank.outcome }}" = success ]; then
+            git add -- profile/github-rank.svg
+          fi
+          if [ "${{ steps.summary.outcome }}" = success ]; then
+            git add -- profile-summary-card-output
+          fi
 
           if git diff --cached --quiet; then
             echo "Profile stats are already up to date."
             exit 0
           fi
           git commit -m "chore: update GitHub profile stats"
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push

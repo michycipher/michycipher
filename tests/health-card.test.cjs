@@ -4,16 +4,17 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 
 // Exercise the actual github-script body so tests cannot drift from the workflow.
-const workflow = readFileSync(join(__dirname, '../.github/workflows/github-stats.yml'), 'utf8');
+const workflow = readFileSync(join(__dirname, '../.github/workflows/github-stats.yml'), 'utf8').replaceAll('\r\n', '\n');
 const body = workflow.split('          script: |\n')[1].split('\n      - name:')[0]
   .split('\n').map(line => line.replace(/^            /, '')).join('\n');
-const run = new (Object.getPrototypeOf(async function () {}).constructor)('github', 'require', 'Date', body);
+const run = new (Object.getPrototypeOf(async function () {}).constructor)('github', 'require', 'Date', 'core', body);
 class FixedDate extends Date {
   constructor(...args) { super(...(args.length ? args : ['2026-10-11T00:30:00Z'])); }
 }
 async function generate({ repos = 7, count = 0, fail = false, Clock = FixedDate } = {}) {
   const writes = [];
   let request;
+  let snapshot;
   const github = { graphql: async (query, variables) => {
     request = { query, variables };
     if (fail) throw new Error('API unavailable');
@@ -23,10 +24,16 @@ async function generate({ repos = 7, count = 0, fail = false, Clock = FixedDate 
     } } };
   } };
   const promise = run(github, name => {
+    if (name === './scripts/audit-contributions.cjs') {
+      return { audit: async options => {
+        snapshot = options;
+        return { total: count, current: { length: 0 } };
+      } };
+    }
     assert.equal(name, 'fs');
     return { writeFileSync: (path, svg) => writes.push({ path, svg }) };
-  }, Clock);
-  return { promise, writes, get request() { return request; } };
+  }, Clock, { info() {} });
+  return { promise, writes, get request() { return request; }, get snapshot() { return snapshot; } };
 }
 test('repository count and grade change with API activity', async () => {
   const low = await generate({ repos: 0 }); await low.promise;
@@ -45,6 +52,8 @@ test('UTC year boundary and visible refresh time', async () => {
   const result = await generate({ Clock: NewYear }); await result.promise;
   assert.equal(result.request.variables.from, '2027-01-01T00:00:00.000Z');
   assert.equal(result.request.variables.to, '2027-01-01T00:01:00.000Z');
+  assert.equal(result.snapshot.now.toISOString(), result.request.variables.to);
+  assert.equal(result.snapshot.currentCalendar.totalContributions, 0);
   assert.match(result.writes[0].svg, /Updated 2027-01-01 00:01 UTC/);
 });
 test('zero activity produces an empty progress ring', async () => {

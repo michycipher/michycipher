@@ -75,7 +75,7 @@ With a strong background in **frontend engineering and mobile development**, and
 </p>
 
 <p align="center">
-  <sub>Health values are fetched from GitHub on an hourly schedule (runs may be delayed). Contributions, commits, pull requests and issues cover the current UTC year; public repositories is the current total. The card shows its last successful refresh. <a href="./profile/HEALTH.md">How the custom grade is calculated</a>.</sub>
+  <sub>GitHub Actions is scheduled to refresh the cards twice an hour. Each card shows its last successful refresh in UTC. <a href="./profile/HEALTH.md">How the custom grade is calculated</a>.</sub>
 </p>
 
 <p align="center">
@@ -83,7 +83,7 @@ With a strong background in **frontend engineering and mobile development**, and
 </p>
 
 <p align="center">
-  <sub>All-time contributions include previous years. <a href="./profile/contributions.md">View the verified year-by-year totals</a>. Refreshed hourly by GitHub Actions.</sub>
+  <sub>Streaks use consecutive days on GitHub’s contribution calendar. <a href="./profile/contributions.md">View the verified year-by-year totals</a>.</sub>
 </p>
 
 <p align="center">
