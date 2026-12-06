@@ -39,7 +39,7 @@ With a strong background in **frontend engineering and mobile development**, and
   <a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript" width="40" height="40"/></a>
   <a href="https://www.java.com/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" width="40" height="40"/></a>
   <a href="https://vuejs.org/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vuejs/vuejs-original.svg" alt="Vue.js" width="40" height="40"/></a>
-  <a href="https://pinia.vuejs.org/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pinia/pinia-original.svg" alt="Pinia" width="40" height="40"/></a>
+  <a href="https://pinia.vuejs.org/" target="_blank" rel="noreferrer"><img src="https://pinia.vuejs.org/logo.svg" alt="Pinia" width="40" height="40"/></a>
   <a href="https://react.dev/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React" width="40" height="40"/></a>
   <a href="https://reactnative.dev/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="React Native" width="40" height="40"/></a>
   <a href="https://expo.dev/" target="_blank" rel="noreferrer"><img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo" height="40"/></a>
@@ -60,6 +60,19 @@ With a strong background in **frontend engineering and mobile development**, and
   <a href="https://git-scm.com/" target="_blank" rel="noreferrer"><img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" width="40" height="40"/></a>
   <a href="https://vercel.com/" target="_blank" rel="noreferrer"><img src="https://img.shields.io/badge/Vercel-ffffff?style=for-the-badge&logo=vercel&logoColor=000000" alt="Vercel" height="40"/></a>
   <a href="https://www.netlify.com/" target="_blank" rel="noreferrer"><img src="https://www.vectorlogo.zone/logos/netlify/netlify-icon.svg" alt="Netlify" width="40" height="40"/></a>
+  <a href="https://www.php.net/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" alt="PHP" width="40" height="40"/></a>
+  <a href="https://twig.symfony.com/" target="_blank" rel="noreferrer"><img src="https://img.shields.io/badge/Twig-5C8613?style=for-the-badge" alt="Twig" height="40"/></a>
+  <a href="https://spring.io/projects/spring-boot" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/spring/spring-original.svg" alt="Spring Boot" width="40" height="40"/></a>
+  <a href="https://www.docker.com/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" width="40" height="40"/></a>
+  <a href="https://neon.tech/" target="_blank" rel="noreferrer"><img src="https://img.shields.io/badge/Neon-00E599?style=for-the-badge&logo=neon&logoColor=0D1117" alt="Neon" height="40"/></a>
+  <a href="https://orm.drizzle.team/" target="_blank" rel="noreferrer"><img src="https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=for-the-badge&logo=drizzle&logoColor=0D1117" alt="Drizzle ORM" height="40"/></a>
+  <a href="https://tanstack.com/query/latest" target="_blank" rel="noreferrer"><img src="https://img.shields.io/badge/TanStack_Query-B71C1C?style=for-the-badge&logo=reactquery&logoColor=white" alt="TanStack Query" height="40"/></a>
+  <a href="https://zod.dev/" target="_blank" rel="noreferrer"><img src="https://img.shields.io/badge/Zod-3068B7?style=for-the-badge&logo=zod&logoColor=white" alt="Zod" height="40"/></a>
+  <a href="https://docs.expo.dev/router/introduction/" target="_blank" rel="noreferrer"><img src="https://img.shields.io/badge/Expo_Router-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo Router" height="40"/></a>
+  <a href="https://docs.swmansion.com/react-native-reanimated/" target="_blank" rel="noreferrer"><img src="https://img.shields.io/badge/React_Native_Reanimated-202735?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native Reanimated" height="40"/></a>
+  <a href="https://vitest.dev/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vitest/vitest-original.svg" alt="Vitest" width="40" height="40"/></a>
+  <a href="https://eslint.org/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/eslint/eslint-original.svg" alt="ESLint" width="40" height="40"/></a>
+  <a href="https://github.com/features/actions" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/githubactions/githubactions-original.svg" alt="GitHub Actions" width="40" height="40"/></a>
 </p>
 
 ---
@@ -67,7 +80,7 @@ With a strong background in **frontend engineering and mobile development**, and
 ## 📊 GitHub Stats & Health
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=michycipher&layout=compact&theme=github_dark&hide_border=true&langs_count=8&card_width=500&title_color=8B5CF6&text_color=CBD5E1&bg_color=0D1117" alt="Michelle Utomi live languages and tools" width="500" />
+  <img src="./profile/most-used-languages.svg" alt="Michelle Utomi's GitHub language percentages" width="400" />
 </p>
 
 <p align="center">
