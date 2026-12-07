@@ -1,38 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="348" viewBox="0 0 400 348" role="img" aria-labelledby="title desc">
   <title id="title">Most Used Languages</title>
-  <desc id="desc">Share of GitHub-detected code by bytes in owned public, non-fork repositories, excluding HTML and CSS. TypeScript 72.0%, JavaScript 18.8%, SCSS 5.1%, Twig 1.5%, Vue 1.3%, PHP 1.0%, PowerShell 0.2%, Java &lt;0.1%, Other &lt;0.1%</desc>
+  <desc id="desc">Share of GitHub-detected code by bytes in accessible owned public and private non-fork repositories, excluding HTML and CSS. TypeScript 83.4%, JavaScript 9.7%, SCSS 3.4%, Vue 2.5%, Twig 0.4%, PHP 0.3%, PowerShell &lt;0.1%, Java &lt;0.1%, Other 0.1%</desc>
   <rect x="1" y="1" width="398" height="346" rx="10" fill="#0D1117" stroke="#30363D"/>
   <defs><clipPath id="bar"><rect x="18" y="46" width="364" height="8" rx="4"/></clipPath></defs>
-  <g clip-path="url(#bar)"><rect x="18.000" y="46" width="262.017" height="8" fill="#3178c6"/><rect x="280.017" y="46" width="68.503" height="8" fill="#f1e05a"/><rect x="348.521" y="46" width="18.737" height="8" fill="#c6538c"/><rect x="367.258" y="46" width="5.284" height="8" fill="#c1d026"/><rect x="372.541" y="46" width="4.700" height="8" fill="#41b883"/><rect x="377.242" y="46" width="3.810" height="8" fill="#4F5D95"/><rect x="381.051" y="46" width="0.697" height="8" fill="#012456"/><rect x="381.748" y="46" width="0.104" height="8" fill="#b07219"/><rect x="381.852" y="46" width="0.148" height="8" fill="#64748B"/></g>
+  <g clip-path="url(#bar)"><rect x="18.000" y="46" width="303.746" height="8" fill="#3178c6"/><rect x="321.746" y="46" width="35.252" height="8" fill="#f1e05a"/><rect x="356.998" y="46" width="12.315" height="8" fill="#c6538c"/><rect x="369.313" y="46" width="9.212" height="8" fill="#41b883"/><rect x="378.526" y="46" width="1.630" height="8" fill="#c1d026"/><rect x="380.156" y="46" width="1.175" height="8" fill="#4F5D95"/><rect x="381.331" y="46" width="0.215" height="8" fill="#012456"/><rect x="381.546" y="46" width="0.032" height="8" fill="#b07219"/><rect x="381.578" y="46" width="0.422" height="8" fill="#64748B"/></g>
   <g font-family="Segoe UI, Ubuntu, sans-serif" font-size="16">
     <text x="18" y="30" font-size="20" font-weight="600" fill="#A78BFA">Most Used Languages</text>
   <circle cx="24" cy="73" r="5" fill="#3178c6"/>
   <text x="38" y="78" fill="#E6EDF3">TypeScript</text>
-  <text x="382" y="78" text-anchor="end" fill="#F0F6FC" font-weight="600">72.0%</text>
+  <text x="382" y="78" text-anchor="end" fill="#F0F6FC" font-weight="600">83.4%</text>
   <circle cx="24" cy="101" r="5" fill="#f1e05a"/>
   <text x="38" y="106" fill="#E6EDF3">JavaScript</text>
-  <text x="382" y="106" text-anchor="end" fill="#F0F6FC" font-weight="600">18.8%</text>
+  <text x="382" y="106" text-anchor="end" fill="#F0F6FC" font-weight="600">9.7%</text>
   <circle cx="24" cy="129" r="5" fill="#c6538c"/>
   <text x="38" y="134" fill="#E6EDF3">SCSS</text>
-  <text x="382" y="134" text-anchor="end" fill="#F0F6FC" font-weight="600">5.1%</text>
-  <circle cx="24" cy="157" r="5" fill="#c1d026"/>
-  <text x="38" y="162" fill="#E6EDF3">Twig</text>
-  <text x="382" y="162" text-anchor="end" fill="#F0F6FC" font-weight="600">1.5%</text>
-  <circle cx="24" cy="185" r="5" fill="#41b883"/>
-  <text x="38" y="190" fill="#E6EDF3">Vue</text>
-  <text x="382" y="190" text-anchor="end" fill="#F0F6FC" font-weight="600">1.3%</text>
+  <text x="382" y="134" text-anchor="end" fill="#F0F6FC" font-weight="600">3.4%</text>
+  <circle cx="24" cy="157" r="5" fill="#41b883"/>
+  <text x="38" y="162" fill="#E6EDF3">Vue</text>
+  <text x="382" y="162" text-anchor="end" fill="#F0F6FC" font-weight="600">2.5%</text>
+  <circle cx="24" cy="185" r="5" fill="#c1d026"/>
+  <text x="38" y="190" fill="#E6EDF3">Twig</text>
+  <text x="382" y="190" text-anchor="end" fill="#F0F6FC" font-weight="600">0.4%</text>
   <circle cx="24" cy="213" r="5" fill="#4F5D95"/>
   <text x="38" y="218" fill="#E6EDF3">PHP</text>
-  <text x="382" y="218" text-anchor="end" fill="#F0F6FC" font-weight="600">1.0%</text>
+  <text x="382" y="218" text-anchor="end" fill="#F0F6FC" font-weight="600">0.3%</text>
   <circle cx="24" cy="241" r="5" fill="#012456"/>
   <text x="38" y="246" fill="#E6EDF3">PowerShell</text>
-  <text x="382" y="246" text-anchor="end" fill="#F0F6FC" font-weight="600">0.2%</text>
+  <text x="382" y="246" text-anchor="end" fill="#F0F6FC" font-weight="600">&lt;0.1%</text>
   <circle cx="24" cy="269" r="5" fill="#b07219"/>
   <text x="38" y="274" fill="#E6EDF3">Java</text>
   <text x="382" y="274" text-anchor="end" fill="#F0F6FC" font-weight="600">&lt;0.1%</text>
   <circle cx="24" cy="297" r="5" fill="#64748B"/>
   <text x="38" y="302" fill="#E6EDF3">Other</text>
-  <text x="382" y="302" text-anchor="end" fill="#F0F6FC" font-weight="600">&lt;0.1%</text>
-    <text x="18" y="335" font-size="13" fill="#94A3B8">Share of code in public repositories</text>
+  <text x="382" y="302" text-anchor="end" fill="#F0F6FC" font-weight="600">0.1%</text>
+    <text x="18" y="335" font-size="13" fill="#94A3B8">Share of code across public and private repositories</text>
   </g>
 </svg>
